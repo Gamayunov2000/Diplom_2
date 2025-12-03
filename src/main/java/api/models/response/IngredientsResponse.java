@@ -1,6 +1,7 @@
 package api.models.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import java.util.List;
 
@@ -22,9 +23,14 @@ public class IngredientsResponse {
         private int calories;
         private int price;
         private String image;
-        private String image_mobile;
-        private String image_large;
-        private int __v;
+        @JsonProperty("image_mobile")
+        private String imageMobile;
+
+        @JsonProperty("image_large")
+        private String imageLarge;
+
+        @JsonProperty("__v")
+        private int v;
     }
 }
 
